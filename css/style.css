@@ -1,0 +1,70 @@
+/* AgendaFácil - folha de estilos (layout responsivo com Flexbox e Grid) */
+:root {
+  --primaria: #1f5f8b;
+  --primaria-escura: #164866;
+  --fundo: #f4f6f8;
+  --cartao: #ffffff;
+  --texto: #1d2733;
+  --suave: #5c6b7a;
+  --borda: #d6dde4;
+  --ok: #2e7d32;
+  --alerta: #c62828;
+  --pendente: #ef8f00;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--fundo); color: var(--texto); }
+.topo { background: var(--primaria); color: #fff; padding: 16px 24px; }
+.topo h1 { margin: 0; font-size: 1.6rem; }
+.topo p { margin: 4px 0 0; opacity: .85; }
+.abas { display: flex; flex-wrap: wrap; gap: 4px; background: var(--primaria-escura); padding: 0 16px; }
+.aba { background: transparent; color: #dce8f1; border: 0; padding: 12px 16px; cursor: pointer; font-size: .95rem; border-bottom: 3px solid transparent; }
+.aba:hover { color: #fff; }
+.aba.ativa { color: #fff; border-bottom-color: #ffd54f; font-weight: bold; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.tela { display: none; }
+.tela.ativa { display: block; }
+h2 { margin-top: 8px; color: var(--primaria-escura); }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: 14px; }
+.cartao span { display: block; color: var(--suave); font-size: .85rem; }
+.cartao strong { display: block; font-size: 1.4rem; margin-top: 6px; }
+.formulario { background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.formulario label { display: flex; flex-direction: column; font-size: .9rem; color: var(--suave); gap: 4px; }
+.formulario .largo { grid-column: span 2; }
+.formulario .botoes, .formulario .mensagem { grid-column: 1 / -1; }
+input, select { padding: 8px; border: 1px solid var(--borda); border-radius: 6px; font-size: .95rem; color: var(--texto); background: #fff; }
+button, .botao-arquivo { background: var(--primaria); color: #fff; border: 0; border-radius: 6px; padding: 9px 14px; cursor: pointer; font-size: .9rem; }
+button:hover { background: var(--primaria-escura); }
+.secundario { background: #e3eaf0; color: var(--primaria-escura); }
+.secundario:hover { background: #cfdbe5; }
+.perigo { background: var(--alerta); }
+.mensagem { margin: 0; min-height: 1.2em; font-weight: bold; }
+.mensagem.erro { color: var(--alerta); }
+.mensagem.sucesso { color: var(--ok); }
+.linha { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 12px 0; }
+.linha label { display: flex; flex-direction: column; font-size: .9rem; color: var(--suave); gap: 4px; }
+.tabela { width: 100%; border-collapse: collapse; background: var(--cartao); border: 1px solid var(--borda); }
+.tabela th, .tabela td { padding: 8px 10px; border-bottom: 1px solid var(--borda); text-align: left; font-size: .9rem; }
+.tabela th { background: #e9eff4; }
+.tabela td button { padding: 4px 8px; font-size: .8rem; margin-right: 4px; }
+.status { padding: 2px 8px; border-radius: 10px; font-size: .8rem; color: #fff; }
+.status.agendado { background: var(--pendente); }
+.status.concluido { background: var(--ok); }
+.status.cancelado { background: var(--alerta); }
+.rolagem { overflow-x: auto; }
+.grade { border-collapse: collapse; table-layout: fixed; width: 100%; min-width: 760px; background: #fff; font-size: .8rem; }
+.grade th, .grade td { border: 1px solid var(--borda); padding: 4px; text-align: center; height: 28px; }
+.grade th { background: #e9eff4; }
+.grade td.livre { cursor: pointer; }
+.grade td.livre:hover { background: #eef6ff; }
+.grade td.ocupado { background: #d7e9f7; color: var(--primaria-escura); font-weight: bold; }
+.grade td.hoje { background: #fff8e1; }
+.grade td.ocupado.hoje { background: #cfe3f3; }
+.grade th:first-child { width: 80px; }
+.dica { color: var(--suave); font-size: .85rem; }
+.acoes-rodape { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.rodape { text-align: center; color: var(--suave); font-size: .8rem; padding: 20px; }
+@media (max-width: 600px) {
+  .formulario .largo { grid-column: span 1; }
+  .tabela th, .tabela td { padding: 6px; font-size: .8rem; }
+}
