@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaFácil - Agendamento de Serviços</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>AgendaFácil</h1>
+    <p>Sistema web de agendamento de serviços</p>
+  </header>
+
+  <nav class="abas" aria-label="Menu principal">
+    <button class="aba ativa" data-tela="painel">Painel</button>
+    <button class="aba" data-tela="agenda">Agenda semanal</button>
+    <button class="aba" data-tela="agendamentos">Agendamentos</button>
+    <button class="aba" data-tela="clientes">Clientes</button>
+    <button class="aba" data-tela="servicos">Serviços</button>
+  </nav>
+
+  <main>
+    <!-- ===================== PAINEL ===================== -->
+    <section id="painel" class="tela ativa">
+      <h2>Painel de indicadores</h2>
+      <div class="cartoes" id="cartoes"></div>
+      <h3>Próximos atendimentos</h3>
+      <table class="tabela"><thead><tr><th>Data</th><th>Hora</th><th>Cliente</th><th>Serviço</th></tr></thead>
+        <tbody id="proximos"></tbody></table>
+      <div class="acoes-rodape">
+        <button id="btnExemplo" class="secundario">Carregar dados de exemplo</button>
+        <button id="btnExportar" class="secundario">Exportar backup (JSON)</button>
+        <label class="secundario botao-arquivo">Importar backup<input type="file" id="arqImportar" accept=".json" hidden></label>
+        <button id="btnLimpar" class="perigo">Apagar todos os dados</button>
+      </div>
+    </section>
+
+    <!-- ===================== AGENDA SEMANAL ===================== -->
+    <section id="agenda" class="tela">
+      <h2>Agenda semanal</h2>
+      <div class="linha">
+        <button id="semanaAnterior" class="secundario">&larr; Semana anterior</button>
+        <strong id="tituloSemana"></strong>
+        <button id="semanaSeguinte" class="secundario">Semana seguinte &rarr;</button>
+      </div>
+      <div class="rolagem"><table class="grade" id="grade"></table></div>
+      <p class="dica">Clique em um horário livre para criar um agendamento.</p>
+    </section>
+
+    <!-- ===================== AGENDAMENTOS ===================== -->
+    <section id="agendamentos" class="tela">
+      <h2>Agendamentos</h2>
+      <form id="formAgendamento" class="formulario">
+        <input type="hidden" id="agId">
+        <label>Cliente <select id="agCliente" required></select></label>
+        <label>Serviço <select id="agServico" required></select></label>
+        <label>Data <input type="date" id="agData" required></label>
+        <label>Hora <select id="agHora" required></select></label>
+        <label>Status
+          <select id="agStatus">
+            <option value="agendado">Agendado</option>
+            <option value="concluido">Concluído</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </label>
+        <label class="largo">Observação <input type="text" id="agObs" maxlength="120"></label>
+        <div class="botoes">
+          <button type="submit">Salvar agendamento</button>
+          <button type="reset" class="secundario" id="agCancelar">Limpar</button>
+        </div>
+        <p class="mensagem" id="agMensagem" role="alert"></p>
+      </form>
+      <div class="linha">
+        <label>Filtrar por status
+          <select id="filtroStatus">
+            <option value="">Todos</option><option value="agendado">Agendado</option>
+            <option value="concluido">Concluído</option><option value="cancelado">Cancelado</option>
+          </select>
+        </label>
+        <label>Buscar cliente <input type="search" id="filtroCliente" placeholder="Digite parte do nome"></label>
+      </div>
+      <table class="tabela"><thead><tr><th>Cód.</th><th>Data</th><th>Hora</th><th>Cliente</th><th>Serviço</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="listaAgendamentos"></tbody></table>
+    </section>
+
+    <!-- ===================== CLIENTES ===================== -->
+    <section id="clientes" class="tela">
+      <h2>Clientes</h2>
+      <form id="formCliente" class="formulario">
+        <input type="hidden" id="clId">
+        <label class="largo">Nome completo <input type="text" id="clNome" required maxlength="80"></label>
+        <label>Telefone <input type="tel" id="clTelefone" required placeholder="(11) 98765-4321"></label>
+        <label>E-mail <input type="email" id="clEmail" placeholder="opcional"></label>
+        <div class="botoes">
+          <button type="submit">Salvar cliente</button>
+          <button type="reset" class="secundario">Limpar</button>
+        </div>
+        <p class="mensagem" id="clMensagem" role="alert"></p>
+      </form>
+      <div class="linha">
+        <label>Pesquisa sequencial por nome <input type="search" id="buscaNome" placeholder="Ex.: ana"></label>
+        <label>Pesquisa binária por código <input type="number" id="buscaCodigo" min="1" placeholder="Ex.: 7"></label>
+        <span id="resultadoCodigo" class="dica"></span>
+      </div>
+      <table class="tabela"><thead><tr><th>Cód.</th><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Atendimentos</th><th>Ações</th></tr></thead>
+        <tbody id="listaClientes"></tbody></table>
+    </section>
+
+    <!-- ===================== SERVIÇOS ===================== -->
+    <section id="servicos" class="tela">
+      <h2>Serviços</h2>
+      <form id="formServico" class="formulario">
+        <input type="hidden" id="svId">
+        <label class="largo">Nome do serviço <input type="text" id="svNome" required maxlength="60"></label>
+        <label>Duração (min)
+          <select id="svDuracao"><option>30</option><option>60</option><option>90</option><option>120</option></select>
+        </label>
+        <label>Preço (R$) <input type="number" id="svPreco" required min="0" step="0.01"></label>
+        <div class="botoes">
+          <button type="submit">Salvar serviço</button>
+          <button type="reset" class="secundario">Limpar</button>
+        </div>
+        <p class="mensagem" id="svMensagem" role="alert"></p>
+      </form>
+      <table class="tabela"><thead><tr><th>Cód.</th><th>Serviço</th><th>Duração</th><th>Preço</th><th>Ações</th></tr></thead>
+        <tbody id="listaServicos"></tbody></table>
+    </section>
+  </main>
+
+  <footer class="rodape">AgendaFácil &middot; Projeto Integrador: Programação WEB &middot; UNISA 2026</footer>
+
+  <script src="js/algoritmos.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
